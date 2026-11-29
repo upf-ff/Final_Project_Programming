@@ -26,6 +26,12 @@ class Host:
             ask_price = place.latest_price
 
             if self.profits >= ask_price:
+                spread = self.profits - ask_price
+                # Rule used: bid_price = self.profits
+                bid_price = self.profits
+                if self.city.bid_fraction != 1.0:
+                    bid_price = ask_price + self.city.bid_fraction * spread
+
                 bids.append({
                     "place_id": place_id,
                     "seller_id": place.host_id,
