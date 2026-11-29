@@ -1,5 +1,7 @@
 from random import Random
 
+import pandas as pd
+
 from final_project.host import Host
 from final_project.place import Place
 
@@ -44,3 +46,58 @@ class City:
             place.host_id = buyer.host_id
 
             place.price[self.step] = bid_price
+
+    def approve_bids(self, bids):
+        """Approve at most one purchase per buyer and one sale per listing."""
+        if not bids:
+            return []
+
+        ordered_bids = pd.DataFrame(bids).sort_values(
+            "spread", ascending=False, kind="stable"
+        )
+
+        transactions = []
+        used_buyers = set()
+        used_places = set()
+
+        for bid in ordered_bids.to_dict("records"):
+            buyer_id = bid["buyer_id"]
+            place_id = bid["place_id"]
+
+            if buyer_id in used_buyers or place_id in used_places:
+                continue
+
+            transactions.append(bid)
+            used_buyers.add(buyer_id)
+            used_places.add(place_id)
+
+        return transactions
+
+    def clear_market(self):
+        """Collect bids, approve them, and execute the accepted sales."""
+        bids = []
+        for host in self.hosts:
+            bids.extend(host.make_bids())
+
+        transactions = self.approve_bids(bids)
+        if transactions:
+            self.execute_transactions(transactions)
+
+        return transactions
+
+    def iterate(self):
+        """Advance one month and return its completed sales."""
+        self.step += 1
+
+        for place in self.places:
+            place.update_occupancy()
+
+        for host in self.hosts:
+            host.update_profits()
+
+        return self.clear_market()
+    
+                
+
+                
+
