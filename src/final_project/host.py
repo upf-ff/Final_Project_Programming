@@ -36,8 +36,8 @@ class Host:
                     "place_id": place_id,
                     "seller_id": place.host_id,
                     "buyer_id": self.host_id,
-                    "spread": self.profits - ask_price,
-                    "bid_price": self.profits,
+                    "spread": spread,
+                    "bid_price": bid_price,
                 })
 
         return bids
