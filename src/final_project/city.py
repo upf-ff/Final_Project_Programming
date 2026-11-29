@@ -7,28 +7,29 @@ from final_project.place import Place
 
 
 class City:
-    def __init__(self, size, area_rates, *, seed=None):
-        self.size = size
-        self.area_rates = area_rates
-        self.step = 0
-        self.rng = Random(seed)
+    def __init__(self, size, area_rates, *, seed=None, bid_fraction=1.0):
+            self.size = size
+            self.area_rates = area_rates
+            self.step = 0
+            self.rng = Random(seed)
+            self.bid_fraction = bid_fraction
 
     def initialize(self):
-        """Create every listing and its original host."""
-        self.places = []
+            """Create every listing and its original host."""
+            self.places = []
 
-        for place_id in range(self.size ** 2):
-            place = Place(place_id, place_id, self)
-            self.places.append(place)
+            for place_id in range(self.size ** 2):
+                place = Place(place_id, place_id, self)
+                self.places.append(place)
 
-        for place in self.places:
-            place.setup()
+            for place in self.places:
+                place.setup()
 
-        self.hosts = []
+            self.hosts = []
 
-        for place in self.places:
-            host = Host(place.host_id, place, self)
-            self.hosts.append(host)
+            for place in self.places:
+                host = Host(place.host_id, place, self)
+                self.hosts.append(host)
 
     def execute_transactions(self, transactions):
         """Transfer money and ownership for each approved sale."""
@@ -96,8 +97,8 @@ class City:
             host.update_profits()
 
         return self.clear_market()
-    
-                
+
+               
 
                 
 
