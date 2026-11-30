@@ -18,20 +18,18 @@ Download these files and save them in `data/` with these names:
 
 ## How to run
 
- From the repository root:
+From the repository root:
 
- bash
+```bash
 conda env create -f environment.yml
 conda activate final_project
 pip install -e .
 python main.py
+```
 
+For Part 2, download both CSV files into `data/` using the filenames
+listed above. Open `notebooks/part2.ipynb` in VS Code, select the
+`final_project` kernel, and click **Run All**. This generates
+`reports/graph3.png`.
 
-   For Part 2, download both CSV files into `data/` using the filenames
-   listed above. Open `notebooks/part2.ipynb` in VS Code, select the
-   `final_project` kernel, and click **Run All**. This generates
-   `reports/graph3.png`.
-
-   The three-slide presentation is in `reports/presentation.pdf`.
-   `
-   
+The three-slide presentation is in `reports/presentation.pdf`.
